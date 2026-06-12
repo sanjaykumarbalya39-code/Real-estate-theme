@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STACKLY Real Estate � Premium properties, luxury homes, and investment opportunities. Find your dream home with India's trusted real estate experts.">
+  <meta name="keywords" content="real estate, luxury homes, property sales, apartments, villas, STACKLY">
+  <meta property="og:title" content="STACKLY | Premium Real Estate & Luxury Properties">
+  <meta property="og:type" content="website">
+  <title>STACKLY | Premium Real Estate & Luxury Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="images/Stackly logo.webp" alt="STACKLY" class="brand-img">
+   
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html"    class="nav-link active">Home</a>
+        <a href="about.html"    class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="contact.html"  class="nav-link">Contact</a>
+      </div>
+      <div class="nav-auth">
+        <a href="login.html"  class="btn-nav-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="signup.html" class="btn-nav-signup"><i class="fas fa-user-plus"></i> Sign Up</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html"    class="mobile-nav-link">Home</a>
+    <a href="about.html"    class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="projects.html" class="mobile-nav-link">Projects</a>
+    <a href="contact.html"  class="mobile-nav-link">Contact</a>
+    <div class="mobile-auth">
+      <a href="login.html"  class="btn-nav-login" style="display:flex;justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="signup.html" class="btn-nav-signup" style="display:flex;justify-content:center;margin-top:8px;"><i class="fas fa-user-plus"></i> Sign Up</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-geometric">
+        <div class="geo-shape geo-1"></div>
+        <div class="geo-shape geo-2"></div>
+        <div class="geo-shape geo-3"></div>
+        <div class="geo-shape geo-4"></div>
+      </div>
+      <div class="hero-grid-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        Award-Winning Real Estate Since 2004
+      </div>
+      <h1 class="hero-title reveal-up">
+        Discover Your
+        <span class="title-highlight">Dream Home</span>
+        <span class="title-highlight">Today</span>
+      </h1>
+      <p class="hero-subtitle reveal-up">
+        STACKLY connects discerning buyers with premium residences, luxury villas,
+        and high-yield commercial properties across India's most sought-after locations.
+      </p>
+      <form class="hero-search reveal-up" onsubmit="return false;">
+        <div class="hero-search-field">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" placeholder="Location (e.g. Bangalore)">
+        </div>
+        <div class="hero-search-field hero-search-dropdown">
+          <i class="fas fa-home"></i>
+          <div class="custom-dropdown" id="propertyTypeDropdown">
+            <button type="button" class="custom-dropdown-toggle" aria-expanded="false" aria-haspopup="listbox" id="propertyTypeToggle">
+              <span class="custom-dropdown-label">Property Type</span>
+              <i class="fas fa-chevron-down custom-dropdown-chevron"></i>
+            </button>
+            <input type="hidden" id="propertyType" name="propertyType" value="">
+            <ul class="custom-dropdown-menu" role="listbox" aria-labelledby="propertyTypeToggle">
+              <li class="custom-dropdown-option" data-value="apartment" role="option">
+                <i class="fas fa-building"></i><span>Apartment</span>
+              </li>
+              <li class="custom-dropdown-option" data-value="villa" role="option">
+                <i class="fas fa-home"></i><span>Villa</span>
+              </li>
+              <li class="custom-dropdown-option" data-value="penthouse" role="option">
+                <i class="fas fa-city"></i><span>Penthouse</span>
+              </li>
+              <li class="custom-dropdown-option" data-value="commercial" role="option">
+                <i class="fas fa-briefcase"></i><span>Commercial</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" class="hero-search-btn"><i class="fas fa-search"></i> Search</button>
+      </form>
+      <div class="hero-buttons reveal-up">
+        <a href="contact.html"  class="btn btn-primary btn-ripple"><i class="fas fa-comments"></i> Book a Viewing</a>
+        <a href="projects.html" class="btn btn-outline btn-ripple"><i class="fas fa-th-large"></i> Browse Listings</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap"><i class="fas fa-building"></i></div>
+          <div class="stat-content">
+            <div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-plus">+</span></div>
+            <div class="stat-label">Properties Sold</div>
+            <div class="stat-desc">Residential &amp; commercial</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap"><i class="fas fa-award"></i></div>
+          <div class="stat-content">
+            <div class="stat-number"><span class="counter" data-target="20">0</span><span class="stat-plus">+</span></div>
+            <div class="stat-label">Years Experience</div>
+            <div class="stat-desc">Trusted since 2004</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap"><i class="fas fa-user-tie"></i></div>
+          <div class="stat-content">
+            <div class="stat-number"><span class="counter" data-target="100">0</span><span class="stat-plus">+</span></div>
+            <div class="stat-label">Expert Agents</div>
+            <div class="stat-desc">Licensed &amp; certified advisors</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap"><i class="fas fa-map-marked-alt"></i></div>
+          <div class="stat-content">
+            <div class="stat-number"><span class="counter" data-target="50">0</span><span class="stat-plus">+</span></div>
+            <div class="stat-label">Prime Locations</div>
+            <div class="stat-desc">Across major Indian cities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-about" id="about-teaser">
+    <div class="container">
+      <div class="home-about-grid">
+        <div class="home-about-visual reveal-left">
+          <div class="home-about-card home-about-card-main">
+            <div class="home-about-card-icon">
+              <i class="fas fa-city"></i>
+              <span>STACKLY HQ</span>
+            </div>
+          </div>
+          <div class="home-about-card home-about-card-sm">
+            <div class="home-about-card-icon">
+              <i class="fas fa-drafting-compass"></i>
+              <span>Design Studio</span>
+            </div>
+          </div>
+          <div class="home-about-exp">
+            <span class="exp-number">20</span>
+            <span class="exp-text">Years of<br>Excellence</span>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="section-label">About STACKLY</div>
+          <h2 class="section-title">More Than Properties � <span class="text-gold">Lifestyle</span> Destinations</h2>
+          <p style="color:var(--gray-600);line-height:1.85;margin-bottom:24px;font-size:0.97rem;">
+            STACKLY is a premier real estate firm specializing in luxury homes, premium apartments,
+            commercial spaces, and investment properties. With over two decades of market expertise,
+            we help clients find exceptional properties that match their vision and lifestyle.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px;">
+            <div class="about-feature"><div class="feature-check"><i class="fas fa-check"></i></div><div class="feature-text">RERA-Registered &amp; Fully Compliant Listings</div></div>
+            <div class="about-feature"><div class="feature-check"><i class="fas fa-check"></i></div><div class="feature-text">End-to-End Buying, Selling &amp; Leasing Support</div></div>
+            <div class="about-feature"><div class="feature-check"><i class="fas fa-check"></i></div><div class="feature-text">Verified Properties with Transparent Pricing</div></div>
+            <div class="about-feature"><div class="feature-check"><i class="fas fa-check"></i></div><div class="feature-text">Virtual Tours &amp; Personalized Property Matching</div></div>
+          </div>
+          <a href="about.html" class="btn btn-primary btn-ripple"><i class="fas fa-arrow-right"></i> Learn More About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SERVICES TEASER ═══════════ -->
+  <section class="home-services" id="services-teaser">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:48px;">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Our Core <span class="text-gold">Services</span></h2>
+        <p class="section-subtitle">Comprehensive real estate services tailored for buyers, sellers, and investors.</p>
+      </div>
+      <div class="services-teaser-grid">
+        <article class="service-card reveal-up">
+          <div class="service-icon"><div class="icon-bg"></div><i class="fas fa-key"></i></div>
+          <h3 class="service-title">Property Sales</h3>
+          <p class="service-desc">Buy or sell premium apartments, villas, and penthouses with expert market guidance and seamless transaction support.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          <div class="service-number">01</div>
+        </article>
+        <article class="service-card reveal-up">
+          <div class="service-icon"><div class="icon-bg"></div><i class="fas fa-home"></i></div>
+          <h3 class="service-title">Luxury Rentals</h3>
+          <p class="service-desc">Curated collection of furnished apartments and villas for short-term and long-term lease in prime neighbourhoods.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          <div class="service-number">02</div>
+        </article>
+        <article class="service-card reveal-up">
+          <div class="service-icon"><div class="icon-bg"></div><i class="fas fa-chart-line"></i></div>
+          <h3 class="service-title">Investment Advisory</h3>
+          <p class="service-desc">Strategic guidance on commercial real estate, REITs, and high-yield property portfolios for discerning investors.</p>
+          <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          <div class="service-number">03</div>
+        </article>
+      </div>
+      <div class="services-footer-link">
+        <a href="services.html" class="btn btn-outline btn-ripple"><i class="fas fa-th-list"></i> View All 6 Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROJECTS TEASER ═══════════ -->
+  <section class="home-projects" id="projects-teaser">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:40px;">
+        <div class="section-label">Featured Listings</div>
+        <h2 class="section-title">Premium <span class="text-gold">Properties</span></h2>
+        <p class="section-subtitle">Handpicked residences and commercial spaces in India's most desirable locations.</p>
+      </div>
+      <div class="projects-teaser-grid">
+        <div class="project-card wide" data-category="commercial">
+          <div class="project-visual commercial-1">
+            <div class="project-overlay">
+              <div class="project-info">
+                <span class="project-cat">Penthouse</span>
+                <h3 class="project-name">The Meridian Residences</h3>
+                <p class="project-loc"><i class="fas fa-map-marker-alt"></i> Mumbai, BKC</p>
+                <a href="projects.html" class="project-btn">View Details</a>
+              </div>
+            </div>
+            <div class="project-badge">?8.5 Cr</div>
+          </div>
+        </div>
+        <div class="project-card" data-category="residential">
+          <div class="project-visual residential-1">
+            <div class="project-overlay">
+              <div class="project-info">
+                <span class="project-cat">Residential</span>
+                <h3 class="project-name">Skyline Heights</h3>
+                <p class="project-loc"><i class="fas fa-map-marker-alt"></i> Bangalore, Whitefield</p>
+                <a href="projects.html" class="project-btn">View Details</a>
+              </div>
+            </div>
+            <div class="project-badge">?2.4 Cr</div>
+          </div>
+        </div>
+        <div class="project-card" data-category="interior">
+          <div class="project-visual interior-1">
+            <div class="project-overlay">
+              <div class="project-info">
+                <span class="project-cat">Luxury Villa</span>
+                <h3 class="project-name">Palm Grove Estate</h3>
+                <p class="project-loc"><i class="fas fa-map-marker-alt"></i> Goa, Candolim</p>
+                <a href="projects.html" class="project-btn">View Details</a>
+              </div>
+            </div>
+            <div class="project-badge">?12 Cr</div>
+          </div>
+        </div>
+        <div class="project-card" data-category="industrial">
+          <div class="project-visual industrial-1">
+            <div class="project-overlay">
+              <div class="project-info">
+                <span class="project-cat">Commercial</span>
+                <h3 class="project-name">Apex Business Park</h3>
+                <p class="project-loc"><i class="fas fa-map-marker-alt"></i> Pune, Hinjewadi</p>
+                <a href="projects.html" class="project-btn">View Details</a>
+              </div>
+            </div>
+            <div class="project-badge">?5.2 Cr</div>
+          </div>
+        </div>
+      </div>
+      <div class="projects-footer-link">
+        <a href="projects.html" class="btn btn-primary btn-ripple"><i class="fas fa-th-large"></i> View All Listings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ TESTIMONIALS ═══════════ -->
+
+  <!-- Section Divider -->
+  <div class="section-divider">
+    <span class="section-divider-line"></span>
+    <span class="section-divider-dot"></span>
+    <span class="section-divider-line"></span>
+  </div>
+
+    <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:60px;">
+        <div class="section-label">Client Reviews</div>
+        <h2 class="section-title">What Our <span class="text-gold">Clients</span> Say</h2>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">"STACKLY found us the perfect penthouse in BKC within weeks. Their market knowledge, negotiation skills, and white-glove service made the entire buying experience effortless."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av-1"><span>RK</span></div>
+              <div class="author-info"><h4>Rajesh Kumar</h4><span>Property Investor, Mumbai</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">"We sold our villa through STACKLY at 15% above asking price. Their staging advice, professional photography, and buyer network are truly unmatched in the market."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av-2"><span>PS</span></div>
+              <div class="author-info"><h4>Priya Sharma</h4><span>Homeowner, Bangalore</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">"STACKLY's investment advisory team helped us build a diversified commercial portfolio yielding 9% annually. Their due diligence and market insights are exceptional."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av-3"><span>AM</span></div>
+              <div class="author-info"><h4>Arjun Mehta</h4><span>Portfolio Manager</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">"From virtual tours to final handover, STACKLY made relocating to our dream apartment seamless. Honest advice, zero hidden fees � exactly what you want in a realtor."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av-4"><span>SN</span></div>
+              <div class="author-info"><h4>Sunita Nair</h4><span>First-Time Buyer, Delhi NCR</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn next" id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA ═══════════ -->
+  <section class="cta-section">
+    <div class="cta-bg"><div class="cta-overlay"></div><div class="cta-pattern"></div></div>
+    <div class="container">
+      <div class="cta-content">
+        <div class="cta-label">Start Today</div>
+        <h2 class="cta-title reveal-up">Ready to Find Your <span class="text-gold">Dream Property?</span></h2>
+        <p class="cta-subtitle reveal-up">Join 500+ families and investors who trusted STACKLY to find their perfect home.</p>
+        <div class="cta-buttons reveal-up">
+          <a href="contact.html" class="btn btn-gold btn-ripple"><i class="fas fa-home"></i> Explore Properties</a>
+          <a href="contact.html" class="btn btn-outline-white btn-ripple"><i class="fas fa-calendar-alt"></i> Schedule a Viewing</a>
+        </div>
+        <div class="cta-trust reveal-up">
+          <div class="trust-item"><i class="fas fa-check-circle"></i> Free Consultation</div>
+          <div class="trust-item"><i class="fas fa-check-circle"></i> No Hidden Costs</div>
+          <div class="trust-item"><i class="fas fa-check-circle"></i> 100% Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="index.html" class="footer-brand">
+              <img src="images/Stackly logo.webp" alt="STACKLY" class="brand-img">
+        
+            </a>
+            <p class="footer-desc">Your trusted partner in premium real estate. Luxury homes, smart investments, and exceptional service across India's finest locations.</p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact-col">
+            <h4 class="footer-col-title">Contact Info</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>STACKLY , Begur road - 560068</span></div>
+            <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><span>+91 22 4567 8900</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@stackly.in</span></div>
+            <div class="footer-newsletter">
+              <h5>Newsletter</h5>
+              <div class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="button"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p class="copyright">&copy; 2026 <strong>STACKLY</strong>. All Rights Reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>
