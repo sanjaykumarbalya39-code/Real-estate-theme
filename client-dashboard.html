@@ -188,7 +188,12 @@
       z-index: 50;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .topbar-title-group { display: flex; flex-direction: column; }
+    .topbar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
     .topbar-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--charcoal); }
     .topbar-breadcrumb { font-size: 0.75rem; color: var(--gray-500); }
     .topbar-breadcrumb span { color: var(--gold); font-weight: 600; }
@@ -223,11 +228,44 @@
       border-radius: 20px;
       border: 1px solid var(--gray-200);
       background: var(--white);
+      color: inherit;
+      text-decoration: none;
       transition: border-color 0.2s;
     }
     .topbar-profile:hover { border-color: var(--gold); }
     .topbar-profile .user-avatar { width: 28px; height: 28px; font-size: 0.7rem; }
     .topbar-profile-name { font-size: 0.82rem; font-weight: 600; color: var(--charcoal); }
+    .topbar-profile-wrap { position: relative; }
+    .topbar-profile {
+      font: inherit;
+      appearance: none;
+    }
+    .profile-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 190px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      display: none;
+      z-index: 80;
+    }
+    .profile-menu.open { display: block; }
+    .profile-menu a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--charcoal);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .profile-menu a:hover { background: rgba(245,166,35,0.1); color: var(--gold); }
 
     /* -- PAGE CONTENT ---------------------- */
     .page-content { flex: 1; padding: 28px; }
@@ -628,10 +666,21 @@
 
     /* Logo ? brand gold */
     .sidebar-brand .brand-img {
-      filter: brightness(0) saturate(100%) invert(70%) sepia(88%) saturate(700%) hue-rotate(356deg) brightness(120%);
+      filter: brightness(0) saturate(100%) invert(58%) sepia(82%) saturate(890%) hue-rotate(356deg) brightness(92%);
       transition: filter 0.3s ease, opacity 0.2s;
     }
     .sidebar-brand .brand-img:hover { opacity: 0.82; }
+
+    .topbar-title-group .brand-img,
+    .sidebar-brand .brand-img {
+      filter: brightness(0) saturate(100%) invert(58%) sepia(82%) saturate(890%) hue-rotate(356deg) brightness(92%);
+      opacity: 1;
+      width: auto;
+      height: 32px;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+    }
 
     /* Page entry animations */
     @keyframes dashFadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
@@ -709,6 +758,8 @@
     @keyframes badgePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
     .sidebar-link .badge { animation: badgePulse 2.8s ease-in-out infinite; }
 
+    .page-anchor { scroll-margin-top: 84px; }
+
     /* Welcome banner shimmer sweep */
     .welcome-banner { overflow: hidden; }
     .welcome-banner::after {
@@ -724,7 +775,7 @@
   <!-- ------------------- SIDEBAR ------------------- -->
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <img src="images/Stackly logo.webp" alt="STACKLY" class="brand-img" style="height:32px;width:auto;">
+
       <div class="brand-sub">Client Portal</div>
       <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
         <i class="fas fa-times"></i>
@@ -733,44 +784,38 @@
 
     <nav class="sidebar-nav">
       <div class="nav-section-label">My Portal</div>
-      <a class="sidebar-link active" href="client-dashboard.html">
+      <a class="sidebar-link active" href="#dashboard">
         <i class="fas fa-th-large"></i> Dashboard
       </a>
-      <a class="sidebar-link" href="#">
+      <a class="sidebar-link" href="#my-properties">
         <i class="fas fa-building"></i> My Properties
         <span class="badge">2</span>
       </a>
-      <a class="sidebar-link" href="#">
+      <a class="sidebar-link" href="#documents">
         <i class="fas fa-folder-open"></i> Documents
       </a>
-      <a class="sidebar-link" href="#">
-        <i class="fas fa-images"></i> Site Photos
-      </a>
+    
 
       <div class="nav-section-label">Finance</div>
-      <a class="sidebar-link" href="#">
-        <i class="fas fa-file-invoice-dollar"></i> Invoices & Payments
+      <a class="sidebar-link" href="#invoices">
+        <i class="fas fa-file-invoice-dollar"></i> Invoices
         <span class="badge">1</span>
       </a>
-      <a class="sidebar-link" href="#">
-        <i class="fas fa-receipt"></i> Estimates
-      </a>
+      
 
       <div class="nav-section-label">Support</div>
-      <a class="sidebar-link" href="#">
+      <a class="sidebar-link" href="#support-tickets">
         <i class="fas fa-headset"></i> Support Tickets
         <span class="badge">1</span>
       </a>
-      <a class="sidebar-link" href="#">
+      <a class="sidebar-link" href="#messages">
         <i class="fas fa-comments"></i> Messages
       </a>
-      <a class="sidebar-link" href="#">
-        <i class="fas fa-cog"></i> Settings
-      </a>
+   
     </nav>
 
     <div class="sidebar-footer">
-      <div class="my-account">
+      <div class="my-account page-anchor" id="settings">
         <div class="my-account-label">My Account</div>
         <div class="my-account-avatar" id="sidebarAvatar">C</div>
         <div class="my-account-role" id="sidebarRole">Client</div>
@@ -795,22 +840,30 @@
           <i class="fas fa-bars"></i>
         </button>
         <div class="topbar-title-group">
-          <div class="topbar-title">My Dashboard</div>
+        
+                <img src="images/Stackly logo.webp" alt="STACKLY" class="brand-img" style="height:32px;width:auto;display:block;object-fit:contain;">
+
           <div class="topbar-breadcrumb">Home / <span>Dashboard</span></div>
         </div>
       </div>
       <div class="topbar-right">
-        <a href="#" class="topbar-icon-btn" title="Notifications">
+        <a href="#support-tickets" class="topbar-icon-btn" title="Notifications">
           <i class="fas fa-bell"></i>
           <span class="notif-dot"></span>
         </a>
-        <a href="#" class="topbar-icon-btn hide-xs" title="Messages">
+        <a href="#messages" class="topbar-icon-btn hide-xs" title="Messages">
           <i class="fas fa-envelope"></i>
         </a>
-        <div class="topbar-profile">
-          <div class="user-avatar" id="topbarAvatar" style="width:28px;height:28px;font-size:0.7rem;">C</div>
-          <span class="topbar-profile-name" id="topbarName">client@stackly.com</span>
-          <i class="fas fa-chevron-down" style="font-size:0.65rem;color:#adb5bd;margin-left:2px;"></i>
+        <div class="topbar-profile-wrap">
+          <button class="topbar-profile" id="profileToggle" type="button" aria-label="Toggle profile menu" aria-expanded="false">
+            <div class="user-avatar" id="topbarAvatar" style="width:28px;height:28px;font-size:0.7rem;">C</div>
+            <span class="topbar-profile-name" id="topbarName">client@stackly.com</span>
+            <i class="fas fa-chevron-down" style="font-size:0.65rem;color:#adb5bd;margin-left:2px;"></i>
+          </button>
+          <div class="profile-menu" id="profileMenu">
+            <a href="#settings"><i class="fas fa-user-cog"></i> Account Settings</a>
+            <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
         </div>
       </div>
     </header>
@@ -819,7 +872,7 @@
     <main class="page-content">
 
       <!-- Welcome Banner -->
-      <div class="welcome-banner">
+      <div class="welcome-banner page-anchor" id="dashboard">
         <div class="welcome-text">
           <h2 id="welcomeMsg">Welcome back ??</h2>
           <p>Your projects are progressing well ? last update received 2 hours ago</p>
@@ -872,7 +925,7 @@
       <div class="two-col">
 
         <!-- Projects -->
-        <div class="card">
+        <div class="card page-anchor" id="my-properties">
           <div class="card-header">
             <div class="card-title"><i class="fas fa-building"></i> My Properties</div>
             <a href="#" class="card-action">All Projects ?</a>
@@ -964,7 +1017,7 @@
         <div style="display:flex;flex-direction:column;gap:20px;">
 
           <!-- Invoices -->
-          <div class="card">
+          <div class="card page-anchor" id="invoices">
             <div class="card-header">
               <div class="card-title"><i class="fas fa-file-invoice-dollar"></i> Invoices</div>
               <a href="#" class="card-action">View All ?</a>
@@ -1007,7 +1060,7 @@
           </div>
 
           <!-- Support -->
-          <div class="card">
+          <div class="card page-anchor" id="support-tickets">
             <div class="card-header">
               <div class="card-title"><i class="fas fa-headset"></i> Support Tickets</div>
               <a href="#" class="card-action">New Ticket ?</a>
@@ -1031,7 +1084,7 @@
           </div>
 
           <!-- Contact Manager -->
-          <div class="contact-box">
+          <div class="contact-box page-anchor" id="messages">
             <i class="fas fa-user-tie"></i>
             <h4>Your Project Manager</h4>
             <p>Nisha Kumar is your dedicated point of contact for all project queries.</p>
@@ -1042,7 +1095,7 @@
       </div>
 
       <!-- Documents -->
-      <div class="card" style="margin-bottom:24px;">
+      <div class="card page-anchor" id="documents" style="margin-bottom:24px;">
         <div class="card-header">
           <div class="card-title"><i class="fas fa-folder-open"></i> Recent Documents</div>
           <a href="#" class="card-action">View All ?</a>
@@ -1050,7 +1103,7 @@
         <div class="table-scroll">
         <table class="docs-table">
           <thead>
-            <tr>
+            <tr id="site-photos" class="page-anchor">
               <th></th>
               <th>Document Name</th>
               <th>Project</th>
@@ -1153,6 +1206,20 @@
       link.addEventListener('click', () => {
         if (window.innerWidth <= 768) closeSidebar();
       });
+    });
+
+    const profileToggle = document.getElementById('profileToggle');
+    const profileMenu = document.getElementById('profileMenu');
+    profileToggle?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = profileMenu.classList.toggle('open');
+      profileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (event) => {
+      if (!profileMenu?.classList.contains('open')) return;
+      if (profileMenu.contains(event.target) || profileToggle.contains(event.target)) return;
+      profileMenu.classList.remove('open');
+      profileToggle.setAttribute('aria-expanded', 'false');
     });
   </script>
 </body>
